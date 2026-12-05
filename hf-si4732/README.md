@@ -48,6 +48,12 @@ Features compiled out by default to make room in flash (set to 1 in the Makefile
 | ENABLE_WELCOME | Power on message / voltage screen, POnMsg menu | ~400 B |
 | ENABLE_DTMF_TX | DTMF sending: PTT ID menu, DTMF input with *, keypad tones while transmitting. SIDE2 1750 Hz tone burst during TX stays | ~920 B |
 
+### CHIRP
+
+[`chirp/uvk5_hene.py`](chirp/) is a CHIRP driver for this firmware (load it with File → Load Module), with
+the HF receiver settings on their own page. [`chirp/build_plug_fi.py`](chirp/) builds a Finnish channel plan
+(OH simplex and the FM repeaters on air).
+
 ### Normal (VHF/UHF) main screen
 
 One VFO is shown, with the frequency in big digits in the middle of the screen:
