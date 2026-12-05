@@ -48,6 +48,24 @@ Features compiled out by default to make room in flash (set to 1 in the Makefile
 | ENABLE_WELCOME | Power on message / voltage screen, POnMsg menu | ~400 B |
 | ENABLE_DTMF_TX | DTMF sending: PTT ID menu, DTMF input with *, keypad tones while transmitting. SIDE2 1750 Hz tone burst during TX stays | ~920 B |
 
+### Normal (VHF/UHF) main screen
+
+One VFO is shown, with the frequency in big digits in the middle of the screen:
+
+```
+[A] CH-012        [RX]  R  C  I II    VFO letter, channel or VFO, RX/TX, reverse, compander, scan lists
+           OH2RAA                     channel name
+      145.625 00                      frequency
+   TSQL 103.5   -0.600                tones (T = TX, R = RX, TSQL = both) and TX offset
+S9 ##########.... -73                 S meter while receiving, power bar while transmitting
+FM  HIGH  WIDE     12.5K              modulation, power, bandwidth, step
+```
+
+* With dual watch on, the screen switches to the other VFO while it holds a signal, then back.
+* VFO states (BUSY, TX DISABLE, ...) show as a box on the tone line.
+* Too long tone/offset text (different TX and RX tones plus an offset) uses the small font.
+* The ChDisp menu setting no longer changes the main screen: name and frequency are always shown.
+
 ### Getting into HF mode
 
 * Normal menu, first item **HF Rx**: press MENU to start the HF receiver (MENU, MENU from the main screen).
