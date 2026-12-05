@@ -8,7 +8,8 @@ Usage (with a CHIRP checkout and its venv):
 
 base.raw is a raw 8 KB dump of the radio; its settings and calibration are
 kept and all 200 channels are replaced. Writes out.img, a CHIRP image to
-open with uvk5_hene.py loaded and upload to the radio.
+open with uvk5_hene.py loaded and upload to the radio, and out.csv, the
+same channels for File → Import into any radio.
 """
 import builtins
 import json
@@ -22,6 +23,7 @@ sys.path.insert(0, HERE)
 builtins._ = lambda s: s  # gettext, normally set up by the CHIRP UI
 
 from chirp import chirp_common, memmap  # noqa: E402
+from chirp.drivers import generic_csv  # noqa: E402
 import uvk5_hene as k  # noqa: E402
 
 HIGH = k.egz.UVK5_POWER_LEVELS[2]
@@ -110,6 +112,14 @@ def main():
     _mem.TX_VFO = 0
 
     radio.save_mmap(outpath)
+
+    csv = generic_csv.CSVRadio(None)
+    csv.erase_memory(0)
+    for n in range(1, len(plan) + 1):
+        m = radio.get_memory(n)
+        m.comment = plan[n - 1].comment  # the UV-K5 has no comment field
+        csv.set_memory(m)
+    csv.save(os.path.splitext(outpath)[0] + ".csv")
 
     for n in range(1, len(plan) + 1):
         m = radio.get_memory(n)

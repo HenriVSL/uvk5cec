@@ -1,3 +1,8 @@
+> **HenriVSL fork:** the **HENE_1.0** firmware (SI4732 HF receiver, menu driven HF, single VFO screen,
+> CHIRP driver, Finnish channel plan) is in [`hf-si4732/`](hf-si4732/) on the
+> [`hf-menu-ux`](https://github.com/HenriVSL/uvk5cec/tree/hf-menu-ux/hf-si4732) branch.
+> Binaries: [Releases](https://github.com/HenriVSL/uvk5cec/releases).
+
 # CEC UV-K5 firmware source (updated September 15, 2026)
 
 This repository now contains the **latest CEC mainline source** used for the 0.3 series.

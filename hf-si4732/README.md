@@ -1,17 +1,53 @@
-# UV-K5 CEC HF (SI4732-A10) source
+# HENE_1.0: Quansheng UV-K5 firmware with the SI4732 HF receiver
 
-This folder is the **HF full-band receive** firmware line (`CEC_0.51HF`).
+Firmware for the Quansheng UV-K5 / UV-K5(8) with the **SI4732-A10 HF receiver mod**, based on
+KD8CEC's `CEC_0.51HF` (this folder of a fork of [phdlee/uvk5cec](https://github.com/phdlee/uvk5cec)).
 
-It is separate from the main CEC firmware in the repository root (`CEC_0.3V`).
+* HF receiver driven by a setup menu: fill in the blanks frequency entry, AM filters, Line NR,
+  seek, AVC, soft mute, SSB passband display, FINE tuning, boot straight into HF.
+* Normal VHF/UHF side with a single VFO screen: big frequency, channel name, tones and offset, S meter.
+* A [CHIRP driver](chirp/) with the HF settings on their own page, and a Finnish channel plan.
+
+Running on three radios (bootloader 2.00.06, stock 8 KB EEPROM).
+
+## Download
+
+[Releases](https://github.com/HenriVSL/uvk5cec/releases):
+
+| File | Use |
+| --- | --- |
+| `HENE_1.0.packed.bin` | Firmware for the usual UV-K5 flashers (web flasher, Quansheng updater) |
+| `HENE_1.0.bin` | Raw firmware for k5prog |
+| `uvk5_hene.py` | CHIRP driver (File → Load Module) |
+| `HENE_finland.csv` | Finnish channel plan for CHIRP File → Import |
 
 ## Hardware note
 
 Requires the SI4732-A10 hardware modification (BK1080 removed / replaced).  
 See: http://www.hamskey.com/
 
+## Flashing
+
+1. Back up the radio first: in CHIRP download it and save the image (the backup holds the factory
+   calibration), or `k5prog -r -f backup.raw` with the radio on normally.
+2. Turn the radio off, hold PTT and turn it on: it is in flash mode (blank screen).
+3. Flash `HENE_1.0.packed.bin` with a UV-K5 flasher, for example the
+   [web flasher](https://egzumer.github.io/uvtools/) in Chrome/Edge. With
+   [k5prog](https://github.com/sq5bpf/k5prog) on Linux:
+
+   ```bash
+   k5prog -Y -D -p /dev/ttyUSB0                          # only reads the bootloader version
+   k5prog -F -YYY -b HENE_1.0.bin -p /dev/ttyUSB0        # flash
+   ```
+
+4. Turn the radio off and on.
+
+Channels and settings stay: HENE uses the same EEPROM layout as the egzumer and CEC firmwares.
+
 ## Build
 
-This tree reuses the parent `external/` directory.
+This tree reuses the parent `external/` directory. The firmware packer needs Python with `crcmod`
+(`make MY_PYTHON=/path/to/venv/bin/python`). Output: `firmware.bin` (raw) and `firmware.packed.bin`.
 
 ### Windows (cmd)
 
@@ -29,7 +65,7 @@ ln -s ../external external
 make
 ```
 
-Verified build on 2026-09-15 (produces `firmware.bin`).
+Builds are reproducible: the release binaries are `make` output of the tagged source.
 
 ## HENE_1.0 firmware : menu driven HF (based on KD8CEC CEC_0.51HF)
 
@@ -50,9 +86,18 @@ Features compiled out by default to make room in flash (set to 1 in the Makefile
 
 ### CHIRP
 
-[`chirp/uvk5_hene.py`](chirp/) is a CHIRP driver for this firmware (load it with File → Load Module), with
-the HF receiver settings on their own page. [`chirp/build_plug_fi.py`](chirp/) builds a Finnish channel plan
-(OH simplex and the FM repeaters on air).
+[`chirp/uvk5_hene.py`](chirp/) is a CHIRP driver for this firmware (Help → Developer Mode, then
+File → Load Module). It detects HENE_1.0 and adds:
+
+* an **HF receiver (SI4732)** page: boot into HF, mode, frequencies, AGC, filters, Line NR, steps,
+  soft mute, AVC, seek level, CW tone, HF dual watch
+* CW channels (CW, CWF, CWN), HENE's side key actions (including HF radio) and TX unlock labels
+* hides normal menu items this firmware does not have
+
+Finnish channel plan: [`chirp/HENE_finland.csv`](chirp/HENE_finland.csv) has OH simplex around 145.500 and
+433.500 and the 79 FM repeaters on air (automatic.sral.fi, November 2026), with shift, CTCSS and the
+town in the comment. Import it with File → Import. [`chirp/build_plug_fi.py`](chirp/) rebuilds it from a
+newer automatic.sral.fi export. Details in [chirp/README.md](chirp/README.md).
 
 ### Normal (VHF/UHF) main screen
 
@@ -83,7 +128,7 @@ FM  HIGH  WIDE     12.5K              modulation, power, bandwidth, step
 
 | Key | Action |
 | --- | --- |
-| 0-9 | Frequency entry (the first digit counts) |
+| 0-9 | Frequency entry, fill in the blanks (below) |
 | UP / DOWN | Tune by step (hold to repeat). SSB/CW at step FINE: tune by the Fine step (10-100 Hz) |
 | * / SIDE1 | Step up / step down. SSB/CW steps: FINE, 1k ... 1000k |
 | SIDE2 (lower) | Seek: short press up, hold down. Any key stops. AM and FM only (the chip can not seek SSB) |

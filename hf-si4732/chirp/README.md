@@ -29,6 +29,9 @@ Save a download of your radio before your first upload.
 
 ## Finnish channel plan
 
+`HENE_finland.csv` is the plan ready to use: open your radio's download in CHIRP and
+**File → Import** it (it works for any radio CHIRP supports).
+
 `build_plug_fi.py` fills the 200 channels with OH simplex around the calling channels (145.500 and
 433.500, scan list 1) and every FM repeater on air in an [automatic.sral.fi](https://automatic.sral.fi)
 JSON export (scan list 2). VFO A starts on 145.500, VFO B on 433.500. Settings and calibration come from
@@ -38,8 +41,8 @@ a raw dump of the radio.
 CHIRP=~/chirp ~/chirp/.venv/bin/python build_plug_fi.py radio.raw automatic_stations.json HENE_finland.img
 ```
 
-Open the result in CHIRP (with the module loaded) and upload it. Repeaters without CTCSS need the
-1750 Hz burst: hold SIDE2 while transmitting.
+It also writes `HENE_finland.csv`. Open the image in CHIRP (with the module loaded) and upload it.
+Repeaters without CTCSS need the 1750 Hz burst: hold SIDE2 while transmitting.
 
 ## Tests
 
